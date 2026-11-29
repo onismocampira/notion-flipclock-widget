@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<!-- Enables full-screen app mode when saved to iPhone/Android Home Screen -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#000000">
+<title>Liquid Glass Screensaver</title>
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'Rifton Caps';
+    src: url('Rifton-Caps-Italic.ttf');
+    font-weight: normal;
+    font-style: italic;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    background-color: #000000; /* OLED pure black for screensaver */
+    font-family: 'Rifton Caps', 'Anton', Impact, sans-serif;
+    font-style: italic;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  /* Subtle ambient glow behind the glass cards */
+  body::before {
+    content: "";
+    position: absolute;
+    width: 65vmin;
+    height: 65vmin;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.06) 0%, rgba(0, 0, 0, 0) 70%);
+    pointer-events: none;
+  }
+
+  /* Landscape layout (PC, Mac, Landscape Phone/Tablet) */
+  .clock {
+    display: flex;
+    flex-direction: row;
+    gap: clamp(16px, 3vw, 40px);
+    align-items: center;
+    justify-content: center;
+    width: min(88vw, 960px);
+    height: min(62vh, 520px);
+    cursor: pointer;
+    transition: transform 1.2s ease-in-out;
+  }
+
+  /* Apple Liquid Glass Card */
+  .unit {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    border-radius: clamp(22px, 4.5vmin, 46px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 3vw;
+    perspective: 1200px;
+    overflow: hidden;
+
+    background: linear-gradient(
+      145deg,
+      rgba(38, 38, 42, 0.72) 0%,
+      rgba(16, 16, 19, 0.86) 55%,
+      rgba(10, 10, 12, 0.94) 100%
+    );
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+      0 24px 48px -10px rgba(0, 0, 0, 0.8),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.32),
+      inset 0 -1.5px 2px rgba(255, 255, 255, 0.06),
+      inset 0 0 28px rgba(255, 255, 255, 0.04);
+  }
+
+  /* Top curved liquid sheen */
+  .unit::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 50%;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.11) 0%,
+      rgba(255, 255, 255, 0.02) 85%,
+      rgba(255, 255, 255, 0.00) 100%
+    );
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* Center split line */
+  .unit::after {
+    content: "";
+    position: absolute;
+    top: 50%; left: 0;
+    width: 100%;
+    height: clamp(2px, 0.4vmin, 4px);
+    background: rgba(0, 0, 0, 0.8);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    transform: translateY(-50%);
+    z-index: 5;
+  }
+
+  .digit {
+    position: relative;
+    z-index: 3;
+    font-size: min(24vw, 38vh);
+    line-height: 1;
+    letter-spacing: -0.5vw;
+    transform: translateX(-0.8vw);
+    white-space: nowrap;
+    background: linear-gradient(180deg, #ffffff 0%, #c8c8ce 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.6));
+  }
+
+  .corner-label {
+    position: absolute;
+    bottom: clamp(14px, 3vmin, 30px);
+    font-size: min(4vw, 6vh);
+    letter-spacing: 0.2vw;
+    color: rgba(255, 255, 255, 0.65);
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    z-index: 6;
+  }
+
+  .ampm { left: clamp(16px, 3.2vmin, 34px); }
+  .weekday { right: clamp(16px, 3.2vmin, 34px); }
+
+  /* Portrait layout for upright iPhone & Android screens */
+  @media (orientation: portrait) {
+    .clock {
+      flex-direction: column;
+      width: min(78vw, 380px);
+      height: min(76vh, 720px);
+      gap: 20px;
+    }
+    .digit {
+      font-size: min(36vw, 24vh);
+      transform: translateX(-1.5vw);
+    }
+    .corner-label {
+      font-size: min(6vw, 4vh);
+      bottom: 16px;
+    }
+    .ampm { left: 18px; }
+    .weekday { right: 18px; }
+  }
+
+  .flip-anim { animation: flip 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+  @keyframes flip {
+    0% { transform: rotateX(0deg); }
+    50% { transform: rotateX(-90deg); }
+    100% { transform: rotateX(0deg); }
+  }
+
+  /* Subtle temporary hint on launch */
+  .hint {
+    position: fixed;
+    bottom: 18px;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-style: normal;
+    text-transform: none;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.35);
+    pointer-events: none;
+    transition: opacity 1s ease;
+  }
+</style>
+</head>
+<body>
+
+<div class="clock" id="clock">
+  <div class="unit" id="hours">
+    <span class="digit" id="h-val">3</span>
+    <span class="corner-label ampm" id="ampm">PM</span>
+  </div>
+  <div class="unit" id="minutes">
+    <span class="digit" id="m-val">05</span>
+    <span class="corner-label weekday" id="weekday">SUN</span>
+  </div>
+</div>
+
+<div class="hint" id="hint">Tap to toggle 12h/24h • Double-tap for fullscreen</div>
+
+<script>
+  let is24Hour = false;
+  let lastH = "", lastM = "";
+  const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+  const clockEl = document.getElementById('clock');
+
+  function updateClock() {
+    const now = new Date();
+    let h = now.getHours();
+    const m = String(now.getMinutes()).padStart(2, '0');
+    const ampmEl = document.getElementById('ampm');
+    const weekdayEl = document.getElementById('weekday');
+
+    weekdayEl.textContent = days[now.getDay()];
+
+    if (!is24Hour) {
+      ampmEl.style.display = 'block';
+      ampmEl.textContent = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+    } else {
+      ampmEl.style.display = 'none';
+    }
+
+    const hStr = is24Hour ? String(h).padStart(2, '0') : String(h);
+
+    if (hStr !== lastH) {
+      triggerFlip('hours', 'h-val', hStr);
+      lastH = hStr;
+    }
+    if (m !== lastM) {
+      triggerFlip('minutes', 'm-val', m);
+      lastM = m;
+    }
+  }
+
+  function triggerFlip(cardId, textId, newVal) {
+    const card = document.getElementById(cardId);
+    const text = document.getElementById(textId);
+    card.classList.remove('flip-anim');
+    void card.offsetWidth;
+    card.classList.add('flip-anim');
+    setTimeout(() => { text.textContent = newVal; }, 220);
+  }
+
+  // Single tap: toggle 12h/24h | Double tap: toggle fullscreen
+  let tapTimer = null;
+  clockEl.addEventListener('click', () => {
+    if (tapTimer) {
+      clearTimeout(tapTimer);
+      tapTimer = null;
+      toggleFullscreen();
+    } else {
+      tapTimer = setTimeout(() => {
+        is24Hour = !is24Hour;
+        lastH = "";
+        updateClock();
+        tapTimer = null;
+      }, 240);
+    }
+  });
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {});
+    } else {
+      document.exitFullscreen().catch(() => {});
+    }
+  }
+
+  // Keep screen awake on PC, iPhone (iOS 16.4+), and Android
+  let wakeLock = null;
+  async function requestWakeLock() {
+    try {
+      if ('wakeLock' in navigator) {
+        wakeLock = await navigator.wakeLock.request('screen');
+      }
+    } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') requestWakeLock();
+  });
+  document.addEventListener('click', requestWakeLock, { once: true });
+  requestWakeLock();
+
+  // Gentle OLED burn-in protection shift every 60 seconds
+  setInterval(() => {
+    const x = Math.floor(Math.random() * 12) - 6;
+    const y = Math.floor(Math.random() * 12) - 6;
+    clockEl.style.transform = `translate(${x}px, ${y}px)`;
+  }, 60000);
+
+  // Fade out launch hint after 4 seconds
+  setTimeout(() => {
+    document.getElementById('hint').style.opacity = '0';
+  }, 4000);
+
+  updateClock();
+  setInterval(updateClock, 1000);
+</script>
+</body>
+</html>
