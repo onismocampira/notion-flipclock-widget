@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fliqlo Rifton Flip Clock</title>
+<link rel="preconnect" href="https://googleapis.com">
+<link rel="preconnect" href="https://gstatic.com" crossorigin>
+<link href="https://googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<style>
+  /* If you uploaded your Rifton font in Step 2, replace 'Rifton-Caps-Italic.ttf' with your exact file name */
+  @font-face {
+    font-family: 'Rifton Caps';
+    src: url('Rifton-Caps-Italic.ttf');
+    font-weight: normal;
+    font-style: italic;
+  }
+
+  :root {
+    --bg-page: #000000;
+    --card-bg: #0f0f0f;
+    --text-color: #b8b8b8;
+    --split-line: #000000;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--bg-page);
+    color: var(--text-color);
+    font-family: 'Rifton Caps', 'Anton', Impact, sans-serif;
+    font-style: italic;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  .clock {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .unit {
+    position: relative;
+    width: 145px;
+    height: 155px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 122px;
+    line-height: 1;
+    letter-spacing: -2px;
+    perspective: 500px;
+    overflow: hidden;
+  }
+
+  .unit::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--split-line);
+    transform: translateY(-50%);
+    z-index: 5;
+  }
+
+  .digit { transform: translateX(-3px); }
+
+  .ampm {
+    position: absolute;
+    bottom: 12px;
+    left: 14px;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    color: var(--text-color);
+    z-index: 6;
+  }
+
+  .flip-anim { animation: flip 0.45s ease-in-out; }
+
+  @keyframes flip {
+    0% { transform: rotateX(0deg); }
+    50% { transform: rotateX(-90deg); }
+    100% { transform: rotateX(0deg); }
+  }
+</style>
+</head>
+<body>
+
+<div class="clock" id="clock" title="Click to toggle 12h / 24h format">
+  <div class="unit" id="hours">
+    <span class="digit" id="h-val">8</span>
+    <span class="ampm" id="ampm">PM</span>
+  </div>
+  <div class="unit" id="minutes">
+    <span class="digit" id="m-val">56</span>
+  </div>
+</div>
+
+<script>
+  let is24Hour = false;
+  let lastH = "", lastM = "";
+
+  function updateClock() {
+    const now = new Date();
+    let h = now.getHours();
+    const m = String(now.getMinutes()).padStart(2, '0');
+    const ampmEl = document.getElementById('ampm');
+
+    if (!is24Hour) {
+      ampmEl.style.display = 'block';
+      ampmEl.textContent = h >= 12 ? 'PM' : 'AM';
+      h = h % 12 || 12;
+    } else {
+      ampmEl.style.display = 'none';
+    }
+
+    const hStr = is24Hour ? String(h).padStart(2, '0') : String(h);
+
+    if (hStr !== lastH) {
+      triggerFlip('hours', 'h-val', hStr);
+      lastH = hStr;
+    }
+    if (m !== lastM) {
+      triggerFlip('minutes', 'm-val', m);
+      lastM = m;
+    }
+  }
+
+  function triggerFlip(cardId, textId, newVal) {
+    const card = document.getElementById(cardId);
+    const text = document.getElementById(textId);
+    card.classList.remove('flip-anim');
+    void card.offsetWidth;
+    card.classList.add('flip-anim');
+    setTimeout(() => { text.textContent = newVal; }, 220);
+  }
+
+  document.getElementById('clock').addEventListener('click', () => {
+    is24Hour = !is24Hour;
+    lastH = "";
+    updateClock();
+  });
+
+  updateClock();
+  setInterval(updateClock, 1000);
+</script>
+</body>
+</html>
