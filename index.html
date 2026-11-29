@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fliqlo Rifton Flip Clock</title>
+<title>Apple Liquid Glass Flip Clock</title>
 <link rel="preconnect" href="https://googleapis.com">
 <link rel="preconnect" href="https://gstatic.com" crossorigin>
 <link href="https://googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
@@ -15,86 +15,127 @@
     font-style: italic;
   }
 
-  :root {
-    --card-bg: #111111;      /* Dark card shape */
-    --text-color: #c2c2c2;   /* Silver-grey text */
-  }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   html, body {
+    width: 100%;
+    height: 100%;
     background: transparent !important;
-    color: var(--text-color);
     font-family: 'Rifton Caps', 'Anton', Impact, sans-serif;
     font-style: italic;
     text-transform: uppercase;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 100vh;
     overflow: hidden;
     user-select: none;
   }
 
-  /* Overall 290px x 350px container */
+  /* Responsive container that scales with your Notion embed box */
   .clock {
-    width: 290px;
-    height: 350px;
+    width: 100vw;
+    height: 100vh;
+    padding: 3.5vmin;
     display: flex;
-    gap: 10px;
+    gap: 3.5vw;
     align-items: center;
     justify-content: center;
     cursor: pointer;
   }
 
-  /* Each card is 140px wide x 350px tall (140 + 10 + 140 = 290px) */
+  /* Apple Liquid Glass Dark Mode Card */
   .unit {
     position: relative;
-    width: 140px;
-    height: 350px;
-    background: var(--card-bg);
-    border-radius: 16px;
+    flex: 1;
+    height: 100%;
+    max-height: 92vh;
+    border-radius: clamp(16px, 5vmin, 38px);
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 0 14px;
-    perspective: 600px;
+    padding: 0 4vw;
+    perspective: 1000px;
     overflow: hidden;
+
+    /* Translucent smoked glass base + frosted blur */
+    background: linear-gradient(
+      145deg,
+      rgba(38, 38, 42, 0.68) 0%,
+      rgba(16, 16, 19, 0.82) 55%,
+      rgba(10, 10, 12, 0.90) 100%
+    );
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+
+    /* Specular glass edge + deep ambient drop shadow + inner rim lighting */
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow:
+      0 18px 36px -8px rgba(0, 0, 0, 0.65),
+      inset 0 1.5px 1px rgba(255, 255, 255, 0.32),
+      inset 0 -1.5px 2px rgba(255, 255, 255, 0.06),
+      inset 0 0 24px rgba(255, 255, 255, 0.04);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
   }
 
-  /* Horizontal split line across the middle */
+  /* Top curved liquid sheen */
+  .unit::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.11) 0%,
+      rgba(255, 255, 255, 0.02) 85%,
+      rgba(255, 255, 255, 0.00) 100%
+    );
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* Refractive center split crease */
   .unit::after {
     content: "";
     position: absolute;
     top: 50%;
     left: 0;
     width: 100%;
-    height: 2px;
-    background: #000000;
+    height: clamp(2px, 0.5vmin, 3px);
+    background: rgba(0, 0, 0, 0.72);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     transform: translateY(-50%);
     z-index: 5;
   }
 
-  /* Sized so 2 wide italic characters fit cleanly with side padding */
+  /* Luminous silver-white glass typography with protected side space */
   .digit {
-    font-size: 72px;
+    position: relative;
+    z-index: 3;
+    font-size: min(21vw, 48vh);
     line-height: 1;
-    letter-spacing: -2px;
-    transform: translateX(-3px);
+    letter-spacing: -0.5vw;
+    transform: translateX(-1vw);
     white-space: nowrap;
+    background: linear-gradient(180deg, #ffffff 0%, #c8c8ce 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.55));
   }
 
   .ampm {
     position: absolute;
-    bottom: 14px;
-    left: 14px;
-    font-size: 14px;
-    letter-spacing: 0.5px;
-    color: var(--text-color);
+    bottom: clamp(12px, 4vmin, 30px);
+    left: clamp(14px, 4.2vmin, 34px);
+    font-size: min(4.2vw, 8.5vh);
+    letter-spacing: 0.2vw;
+    color: rgba(255, 255, 255, 0.65);
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
     z-index: 6;
   }
 
-  .flip-anim { animation: flip 0.45s ease-in-out; }
+  .flip-anim { animation: flip 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
 
   @keyframes flip {
     0% { transform: rotateX(0deg); }
@@ -111,7 +152,7 @@
     <span class="ampm" id="ampm">PM</span>
   </div>
   <div class="unit" id="minutes">
-    <span class="digit" id="m-val">12</span>
+    <span class="digit" id="m-val">34</span>
   </div>
 </div>
 
