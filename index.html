@@ -4,15 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Apple Liquid Glass Flip Clock</title>
-<link rel="preconnect" href="https://googleapis.com">
-<link rel="preconnect" href="https://gstatic.com" crossorigin>
-<link href="https://googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <style>
   @font-face {
     font-family: 'Rifton Caps';
-    src: url('Rifton-Caps-Italic.ttf');
-    font-weight: normal;
-    font-style: italic;
+    src: url('./Rifton-Caps-Italic.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: block;
   }
 
   :root {
@@ -25,8 +23,8 @@
     width: 100%;
     height: 100%;
     background-color: var(--notion-bg) !important;
-    font-family: 'Rifton Caps', 'Anton', Impact, sans-serif;
-    font-style: italic;
+    font-family: 'Rifton Caps', sans-serif;
+    font-style: normal;
     text-transform: uppercase;
     display: flex;
     align-items: center;
@@ -35,6 +33,7 @@
     user-select: none;
   }
 
+  /* Responsive container that scales with your Notion embed box */
   .clock {
     width: 100vw;
     height: 100vh;
@@ -46,6 +45,7 @@
     cursor: pointer;
   }
 
+  /* Apple Liquid Glass Dark Mode Card */
   .unit {
     position: relative;
     flex: 1;
@@ -76,6 +76,7 @@
       inset 0 0 24px rgba(255, 255, 255, 0.04);
   }
 
+  /* Top curved liquid sheen */
   .unit::before {
     content: "";
     position: absolute;
@@ -93,6 +94,7 @@
     z-index: 2;
   }
 
+  /* Refractive center split crease */
   .unit::after {
     content: "";
     position: absolute;
@@ -109,6 +111,8 @@
   .digit {
     position: relative;
     z-index: 3;
+    font-family: 'Rifton Caps', sans-serif;
+    font-style: normal;
     font-size: min(23.1vw, 52.8vh);
     line-height: 1;
     letter-spacing: -0.5vw;
@@ -123,6 +127,8 @@
   .corner-label {
     position: absolute;
     bottom: clamp(12px, 4vmin, 30px);
+    font-family: 'Rifton Caps', sans-serif;
+    font-style: normal;
     font-size: min(4.2vw, 8.5vh);
     letter-spacing: 0.2vw;
     color: rgba(255, 255, 255, 0.65);
@@ -156,6 +162,17 @@
 </div>
 
 <script>
+  // Explicitly register Rifton-Caps-Italic.ttf for iOS & Android Notion WebViews
+  if ('FontFace' in window) {
+    const riftonFont = new FontFace('Rifton Caps', "url('./Rifton-Caps-Italic.ttf')", {
+      style: 'normal',
+      weight: '400'
+    });
+    riftonFont.load().then((loadedFace) => {
+      document.fonts.add(loadedFace);
+    }).catch(() => {});
+  }
+
   // Supports ?theme=light or custom ?bg=HEX in the Notion embed URL
   const params = new URLSearchParams(window.location.search);
   if (params.get('theme') === 'light') {
