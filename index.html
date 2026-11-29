@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://gstatic.com" crossorigin>
 <link href="https://googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <style>
-  /* If you uploaded your Rifton font in Step 2, replace 'Rifton-Caps-Italic.ttf' with your exact file name */
   @font-face {
     font-family: 'Rifton Caps';
     src: url('Rifton-Caps-Italic.ttf');
@@ -17,16 +16,14 @@
   }
 
   :root {
-    --bg-page: #000000;
-    --card-bg: #0f0f0f;
-    --text-color: #b8b8b8;
-    --split-line: #000000;
+    --card-bg: #111111;      /* Dark card shape */
+    --text-color: #c2c2c2;   /* Silver-grey text */
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
-  body {
-    background-color: var(--bg-page);
+  html, body {
+    background: transparent !important;
     color: var(--text-color);
     font-family: 'Rifton Caps', 'Anton', Impact, sans-serif;
     font-style: italic;
@@ -34,54 +31,65 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 100vh;
+    min-height: 100vh;
     overflow: hidden;
     user-select: none;
   }
 
+  /* Overall 600px x 700px container */
   .clock {
+    width: 600px;
+    height: 700px;
     display: flex;
-    gap: 14px;
+    gap: 20px;
     align-items: center;
+    justify-content: center;
     cursor: pointer;
   }
 
+  /* Each card is 290px wide x 700px tall (290 + 20 + 290 = 600px) */
   .unit {
     position: relative;
-    width: 145px;
-    height: 155px;
+    width: 290px;
+    height: 700px;
     background: var(--card-bg);
-    border-radius: 16px;
+    border-radius: 28px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 122px;
-    line-height: 1;
-    letter-spacing: -2px;
-    perspective: 500px;
+    padding: 0 24px;
+    perspective: 900px;
     overflow: hidden;
   }
 
+  /* Horizontal split line across the middle */
   .unit::after {
     content: "";
     position: absolute;
     top: 50%;
     left: 0;
     width: 100%;
-    height: 3px;
-    background: var(--split-line);
+    height: 4px;
+    background: #000000;
     transform: translateY(-50%);
     z-index: 5;
   }
 
-  .digit { transform: translateX(-3px); }
+  /* Scaled so 2 wide italic characters fit cleanly with side space */
+  .digit {
+    font-size: 155px;
+    line-height: 1;
+    letter-spacing: -4px;
+    transform: translateX(-6px);
+    white-space: nowrap;
+  }
 
   .ampm {
     position: absolute;
-    bottom: 12px;
-    left: 14px;
-    font-size: 16px;
-    letter-spacing: 0.5px;
+    bottom: 26px;
+    left: 28px;
+    font-size: 28px;
+    letter-spacing: 1px;
     color: var(--text-color);
     z-index: 6;
   }
@@ -99,11 +107,11 @@
 
 <div class="clock" id="clock" title="Click to toggle 12h / 24h format">
   <div class="unit" id="hours">
-    <span class="digit" id="h-val">8</span>
+    <span class="digit" id="h-val">2</span>
     <span class="ampm" id="ampm">PM</span>
   </div>
   <div class="unit" id="minutes">
-    <span class="digit" id="m-val">56</span>
+    <span class="digit" id="m-val">12</span>
   </div>
 </div>
 
