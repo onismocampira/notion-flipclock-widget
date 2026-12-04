@@ -1,0 +1,23 @@
+{
+  "name": "viral-2026-orange",
+  "private": true,
+  "description": "Orange recreations of 4 motion-graphic scenes, built with the human-motion-design skill",
+  "scripts": {
+    "textures": "node scripts/make-textures.cjs",
+    "studio": "remotion studio src/index.ts",
+    "render:all": "for c in Edit1-PlaybookBook Edit2-DiamondSteps Edit3-MagnifierReveal Edit4-CardCarousel; do remotion render src/index.ts $c out/$c.mp4; done"
+  },
+  "dependencies": {
+    "@fontsource/cinzel": "^5.0.0",
+    "@fontsource/outfit": "^5.0.0",
+    "@fontsource/uncial-antiqua": "^5.0.0",
+    "@remotion/cli": "^4.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "remotion": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.0.0",
+    "typescript": "^5.0.0"
+  }
+}
